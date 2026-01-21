@@ -24,7 +24,7 @@ x86/
 *.nupkg
 *.snupkg
 packages/
-!local-packages/
+local-packages/
 
 # macOS
 .DS_Store
