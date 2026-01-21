@@ -1,6 +1,6 @@
 # aquickskill - A GitHub Copilot Skill Example
 
-This repository demonstrates how to create a **GitHub Copilot Skill** for downloading and configuring NuGet packages from unmerged .NET MAUI pull requests.
+This repository demonstrates how to create a **GitHub Copilot Skill** through an iterative conversation with GitHub Copilot.
 
 ## What is a Copilot Skill?
 
@@ -16,15 +16,42 @@ A Copilot Skill is a markdown file that teaches GitHub Copilot how to perform sp
 
 ## How This Skill Was Created
 
-### 1. Created the Skill Definition
+### The Iterative Process
 
-The skill was created as a markdown file with YAML frontmatter containing:
-- **name**: The skill identifier (`download-maui-pr-nugets`)
-- **description**: When Copilot should use this skill
+This skill wasn't written from scratch—it was **extracted from a real working session** with GitHub Copilot. Here's how the process worked:
 
-### 2. Documented the Workflow
+#### Step 1: Initial Problem & Prompting
 
-The skill documents a multi-step process:
+The user wanted to test a fix from an unmerged .NET MAUI pull request. They prompted Copilot with something like:
+
+> "I want to test the fix from PR #33127 in the dotnet/maui repo before it's merged"
+
+#### Step 2: Copilot Figured It Out
+
+Copilot didn't initially know how to do this. Through trial and error:
+- It discovered that PR packages aren't published to public NuGet feeds
+- It found that Azure DevOps build artifacts contain the packages
+- It learned the correct API endpoints to download artifacts
+- It worked out how to configure `NuGet.config` for local package sources
+- It figured out the version format pattern (`10.0.XX-ci.prXXXXX.XXXXX.XX`)
+
+After several attempts and refinements, Copilot successfully configured the project to use packages from the unmerged PR.
+
+#### Step 3: "Create a Skill From This"
+
+Once the workflow was working, the user asked Copilot to **create a skill from that interaction**. Copilot then:
+- Extracted the successful steps into a structured markdown document
+- Added the proper YAML frontmatter for skill discovery
+- Included the specific API endpoints, commands, and examples that worked
+- Documented edge cases and verification steps learned during the process
+
+### The Result
+
+The skill now captures institutional knowledge that would otherwise be lost. Future users (and Copilot itself) can reference this skill to accomplish the same task without the trial-and-error discovery process.
+
+### What the Skill Documents
+
+The skill includes the complete multi-step process:
 1. Get PR information from GitHub
 2. Find the associated Azure DevOps build
 3. Retrieve the build artifacts (NuGet packages)
@@ -32,9 +59,7 @@ The skill documents a multi-step process:
 5. Update project references to the PR version
 6. Verify the configuration works
 
-### 3. Included Concrete Examples
-
-The skill includes:
+With concrete examples:
 - Specific API endpoints and URLs
 - Example commands with real build IDs
 - Expected version formats
